@@ -12,7 +12,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:radial-gradient(circle at 50% 25%,#43141f,var(--bg) 72%);color:var(--ink);font-family:"DM Sans","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.book{width:min(98vw,calc((100vh - 132px)*.5625),460px);width:min(98vw,calc((100dvh - 132px)*.5625),460px);aspect-ratio:9/16;position:relative;perspective:2200px;container-type:inline-size;touch-action:pan-y;user-select:none}
+.book{width:min(98vw,calc((100vh - 132px)*.5625),460px);width:min(98vw,calc((100svh - 132px)*.5625),460px);aspect-ratio:9/16;position:relative;perspective:2200px;container-type:inline-size;touch-action:pan-y;user-select:none}
 .leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;will-change:transform,opacity;transition:transform 1s cubic-bezier(.45,.05,.2,1),opacity .3s ease;background:radial-gradient(circle at 50% 0,#fffdf6,var(--ivory) 70%);border-radius:1cqw 2.4cqw 2.4cqw 1cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.55),inset 1.6cqw 0 2.4cqw -1cqw rgba(0,0,0,.3);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .leaf.turned{transform:rotateY(-172deg);opacity:0;pointer-events:none;transition:transform 1s cubic-bezier(.45,.05,.2,1),opacity .45s ease .55s}
 .leaf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 60%);opacity:0;transition:opacity .5s}
@@ -100,7 +100,7 @@ body{background:radial-gradient(circle at 50% 25%,#43141f,var(--bg) 72%);color:v
 .cover{background:radial-gradient(circle at 50% 36%,rgba(230,194,110,.24),transparent 55%),repeating-linear-gradient(45deg,rgba(230,194,110,.07) 0 .3cqw,transparent .3cqw 6cqw),repeating-linear-gradient(-45deg,rgba(230,194,110,.07) 0 .3cqw,transparent .3cqw 6cqw),radial-gradient(circle at 50% 30%,var(--wine2),var(--wine) 78%)}
 .cover .pg{justify-content:space-evenly;padding:5cqw 6cqw}
 .cover .crown{width:12cqw;margin-bottom:1.2cqw}
-.cover h1{font-size:9.2cqw;letter-spacing:.5cqw;background:linear-gradient(180deg,#f7e2a1,#d9a947 55%,#b98c33);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.35))}
+.cover h1{font-size:9.2cqw;letter-spacing:.5cqw;background:linear-gradient(180deg,#f7e2a1,#d9a947 55%,#b98c33);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;-webkit-text-fill-color:transparent}
 .cover .by{color:#f3dfae;font-size:5cqw}
 .arch{width:62cqw;height:70cqw;border-radius:31cqw 31cqw 3cqw 3cqw;background:#fbf6e8;border:.8cqw solid var(--gold2);box-shadow:0 0 0 1.4cqw var(--wine),0 0 0 2cqw var(--gold),0 0 9cqw rgba(230,194,110,.35),0 3cqw 6cqw rgba(0,0,0,.5);overflow:hidden;display:grid;place-items:center}
 .cover .arch img{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;object-fit:contain}
@@ -135,7 +135,7 @@ body{background:radial-gradient(circle at 50% 25%,#43141f,var(--bg) 72%);color:v
 .sheet .btn{text-align:center;text-decoration:none}
 .cover .logo{width:37cqw;height:37cqw;display:block;margin:0 auto 2cqw;border-radius:50%;border:.7cqw solid var(--gold2);box-shadow:0 0 0 1cqw var(--wine),0 0 0 1.4cqw var(--gold),0 2cqw 4cqw rgba(0,0,0,.45)}
 .dish{width:64cqw;height:60cqw;display:grid;place-items:center}
-.cover .dish img{width:100%;height:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3cqw 3.5cqw rgba(0,0,0,.55))}
+.cover .dish img{width:100%;height:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:none;position:relative;z-index:1}
 
 .tx h3{align-items:baseline;justify-content:space-between}
 .tx h3 .nm{flex:1;min-width:0}
@@ -177,6 +177,8 @@ html.indic .sh h3{line-height:1.25;font-size:6cqw}
 html:not(.rdy) .book{visibility:hidden}
 /* Pre-order page (page 8): same text sizes as the other list pages */
 .lg .tx h3{font-size:4.3cqw}.lg .tx small{font-size:2.7cqw}.lg .tx p{font-size:2.6cqw}.lg .tx h3 .pr{font-size:4.5cqw}.lg .ph .pr{font-size:3.8cqw;padding:.1cqw 1.4cqw}
+html,body{height:100svh}
+.dish{position:relative}.dish::before{content:"";position:absolute;left:12%;right:12%;bottom:1%;height:13%;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),transparent 70%)}
 </style>
 </head>
 <body>
@@ -221,7 +223,9 @@ function loadFonts(l){
 function mount(){
  const old=[...book.querySelectorAll(".leaf img")],t=document.createElement("div");
  t.innerHTML=pages.join("")+'<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"></div>';
- if(old.length)[...t.querySelectorAll(".leaf img")].forEach((im,i)=>{const o=old[i];if(o&&o.getAttribute("src")===im.getAttribute("src")){o.alt=im.alt;im.replaceWith(o)}});
+ const oc=book.querySelector(".leaf.cover"),nc=t.querySelector(".leaf.cover");
+ if(oc&&nc){["tag","go"].forEach(c=>{oc.querySelector("."+c).innerHTML=nc.querySelector("."+c).innerHTML});oc.querySelector(".dish img").alt=nc.querySelector(".dish img").alt;nc.replaceWith(oc)}
+ if(old.length)[...t.querySelectorAll(".leaf img")].forEach((im,i)=>{const o=old[i];if(o&&o!==im&&o.getAttribute("src")===im.getAttribute("src")){o.alt=im.alt;im.replaceWith(o)}});
  book.replaceChildren(...t.childNodes);
  scrim=book.querySelector(".scrim");sheet=book.querySelector(".sheet");sheet.setAttribute("aria-label",U.dlg);scrim.onclick=()=>closeSheet();
  L=[...book.querySelectorAll(".leaf")];N=L.length;
@@ -238,7 +242,7 @@ async function setLang(l){
  build();book.classList.add("nt");mount();cur=Math.min(cur,N-1);show();
  document.title=U.title;const m=document.querySelector('meta[name=description]');if(m)m.setAttribute("content",U.desc);
  try{localStorage.setItem("c4f-menu-lang",l)}catch(e){}
- if(!h.classList.contains("rdy"))await Promise.race([Promise.all([...book.querySelectorAll(".leaf img")].map(i=>i.decode?i.decode().catch(()=>{}):0)),sleep(2500)]);
+ if(!h.classList.contains("rdy"))await Promise.race([Promise.all([...book.querySelectorAll(".cover img")].map(i=>i.decode?i.decode().catch(()=>{}):0)),sleep(2500)]);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{book.classList.remove("nt");h.classList.add("rdy")}));
 }
 function openSheet(k){const it=ITEMS[k],sc=SPC[it.nm]||0,dt=it.dt;

@@ -174,6 +174,7 @@ html.indic .sh h3{line-height:1.25;font-size:6cqw}
 .langs button[aria-pressed=true]{background:linear-gradient(180deg,#e6c26e,#b98c33);color:#32101a}
 .langs button:focus-visible{outline:3px solid #e6c26e;outline-offset:2px}
 .book.nt .leaf,.book.nt .leaf::after{transition:none!important}
+html:not(.rdy) .book{visibility:hidden}
 /* Pre-order page (page 8): same text sizes as the other list pages */
 .lg .tx h3{font-size:4.3cqw}.lg .tx small{font-size:2.7cqw}.lg .tx p{font-size:2.6cqw}.lg .tx h3 .pr{font-size:4.5cqw}.lg .ph .pr{font-size:3.8cqw;padding:.1cqw 1.4cqw}
 </style>
@@ -210,21 +211,35 @@ function build(){
  });
  pages.push(`<div class="leaf back"><div class="pg"><h2>${U.ready}</h2><div class="wide">${U.cooked}</div><p>${U.deliv}</p><a class="btn wa" href="${WA0+encodeURIComponent(U.waAll)}">${U.wa}</a><a class="btn o" href="tel:+918976180617">${U.call}</a><p>${U.addr}</p><div class="soc-links" aria-label="${U.soc}"><a class="ig" href="https://www.instagram.com/cooking_4_foodies" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a class="fb" href="https://www.facebook.com/cooking4foodies" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a><a class="web" href="https://cooking4foodies.github.io/" target="_blank" rel="noopener noreferrer" aria-label="${U.web}" title="${U.web}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm7.93 9h-3.17c-.15-2.6-.91-4.96-2.08-6.77A8.02 8.02 0 0 1 19.93 11zM12 4.04c1.38 1.85 2.38 4.29 2.55 6.96h-5.1c.17-2.67 1.17-5.11 2.55-6.96zM4.07 13h3.17c.15 2.6.91 4.96 2.08 6.77A8.02 8.02 0 0 1 4.07 13zm3.17-2H4.07a8.02 8.02 0 0 1 5.25-6.77C8.15 6.04 7.39 8.4 7.24 11zM12 19.96c-1.38-1.85-2.38-4.29-2.55-6.96h5.1c-.17 2.67-1.17 5.11-2.55 6.96zm2.68-.19c1.17-1.81 1.93-4.17 2.08-6.77h3.17a8.02 8.02 0 0 1-5.25 6.77z"/></svg></a><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Cooking+4+Foodies+Shastri+Layout+Khamla+Nagpur+440025" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" title="Google Maps"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="gmap-pin-shape"><path d="M50 10c-13.53 0-24.5 10.97-24.5 24.5 0 15.8 18.85 37.9 22.85 42.35.9 1 2.4 1 3.3 0 4-4.45 22.85-26.55 22.85-42.35C74.5 20.97 63.53 10 50 10zm0 34a9.5 9.5 0 1 1 0-19 9.5 9.5 0 0 1 0 19z"/></clipPath></defs><g clip-path="url(#gmap-pin-shape)"><path d="M25.5 10h29.5L46 34.5H25.5z" fill="#1971F0"/><path d="M55 10h19.5v22L50 42 46 34.5z" fill="#4586FA"/><path d="M25.5 18l16.5 16.5L26 51h-2z" fill="#EE4132"/><path d="M25.5 48l16.5-13.5 13 13L38 88H25.5z" fill="#FFBA00"/><path d="M74.5 25v63H38l17-40.5L74.5 25z" fill="#31A653"/></g><circle cx="50" cy="34.5" r="9.5" fill="#FFFFFF"/></svg></a></div></div></div>`);
 }
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let seq=0;
+function loadFonts(l){
+ if(l==="en"||!document.fonts||!document.fonts.load)return Promise.resolve();
+ const sc=l==="bn"?"Bengali":"Devanagari",txt=JSON.stringify(LG[l]).replace(/[\x00-\x7F]/g,"");
+ return Promise.all([`400 16px "Noto Sans ${sc}"`,`500 16px "Noto Sans ${sc}"`,`700 16px "Noto Sans ${sc}"`,`500 16px "Noto Serif ${sc}"`,`700 16px "Noto Serif ${sc}"`].map(f=>document.fonts.load(f,txt).catch(()=>{})));
+}
 function mount(){
- book.innerHTML=pages.join("")+'<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"></div>';
+ const old=[...book.querySelectorAll(".leaf img")],t=document.createElement("div");
+ t.innerHTML=pages.join("")+'<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"></div>';
+ if(old.length)[...t.querySelectorAll(".leaf img")].forEach((im,i)=>{const o=old[i];if(o&&o.getAttribute("src")===im.getAttribute("src")){o.alt=im.alt;im.replaceWith(o)}});
+ book.replaceChildren(...t.childNodes);
  scrim=book.querySelector(".scrim");sheet=book.querySelector(".sheet");sheet.setAttribute("aria-label",U.dlg);scrim.onclick=()=>closeSheet();
  L=[...book.querySelectorAll(".leaf")];N=L.length;
  book.setAttribute("aria-label",U.book);prev.setAttribute("aria-label",U.prevL);next.setAttribute("aria-label",U.nextL);langs.setAttribute("aria-label",U.langL);
 }
 function show(){L.forEach((l,i)=>{l.classList.toggle("turned",i<cur);l.style.zIndex=i<cur?i:N-i;});prev.disabled=cur==0;next.disabled=cur==N-1;cnt.textContent=(cur+1)+" / "+N}
-function setLang(l){
- if(!LG[l])return;if(sheet)closeSheet(true);
- LANG=l;const h=document.documentElement;h.lang=l;h.classList.toggle("indic",l!=="en");
+async function setLang(l){
+ if(!LG[l])return;const my=++seq,h=document.documentElement;
+ langs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===l));
+ await Promise.race([loadFonts(l),sleep(2000)]);
+ if(my!==seq)return;
+ if(sheet)closeSheet(true);
+ LANG=l;h.lang=l;h.classList.toggle("indic",l!=="en");
  build();book.classList.add("nt");mount();cur=Math.min(cur,N-1);show();
- requestAnimationFrame(()=>requestAnimationFrame(()=>book.classList.remove("nt")));
  document.title=U.title;const m=document.querySelector('meta[name=description]');if(m)m.setAttribute("content",U.desc);
- langs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
  try{localStorage.setItem("c4f-menu-lang",l)}catch(e){}
+ if(!h.classList.contains("rdy"))await Promise.race([Promise.all([...book.querySelectorAll(".leaf img")].map(i=>i.decode?i.decode().catch(()=>{}):0)),sleep(2500)]);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{book.classList.remove("nt");h.classList.add("rdy")}));
 }
 function openSheet(k){const it=ITEMS[k],sc=SPC[it.nm]||0,dt=it.dt;
  const who=LANG==="en"?it.nm:it.hn+" ("+it.nm+")",extra=it.po?(LANG==="en"?" ("+it.po+")":" - "+it.po):"";

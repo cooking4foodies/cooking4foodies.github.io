@@ -13,10 +13,11 @@
 html,body{height:100%}
 body{background:radial-gradient(circle at 50% 25%,#43141f,var(--bg) 72%);color:var(--ink);font-family:"DM Sans","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .book{width:min(98vw,calc((100vh - 132px)*.5625),460px);width:min(98vw,calc((100svh - 132px)*.5625),460px);aspect-ratio:9/16;position:relative;perspective:2200px;container-type:inline-size;touch-action:pan-y;user-select:none}
-.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;will-change:transform,opacity;transition:transform 1s cubic-bezier(.45,.05,.2,1),opacity .3s ease;background:radial-gradient(circle at 50% 0,#fffdf6,var(--ivory) 70%);border-radius:1cqw 2.4cqw 2.4cqw 1cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.55),inset 1.6cqw 0 2.4cqw -1cqw rgba(0,0,0,.3);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf{position:absolute;inset:0;transform-origin:left center;transition:transform 1s cubic-bezier(.45,.05,.2,1),opacity .3s ease;background:radial-gradient(circle at 50% 0,#fffdf6,var(--ivory) 70%);border-radius:1cqw 2.4cqw 2.4cqw 1cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.55),inset 1.6cqw 0 2.4cqw -1cqw rgba(0,0,0,.3);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .leaf.turned{transform:rotateY(-172deg);opacity:0;pointer-events:none;transition:transform 1s cubic-bezier(.45,.05,.2,1),opacity .45s ease .55s}
 .leaf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 60%);opacity:0;transition:opacity .5s}
 .leaf.turned::after{opacity:1}
+.leaf.moving{will-change:transform,opacity}
 .pg{position:absolute;inset:3cqw;border:.5cqw solid var(--gold);display:flex;flex-direction:column;padding:3.6cqw 4.2cqw 2.2cqw 5cqw}
 .pg::before{content:"";position:absolute;inset:1cqw;border:.25cqw solid var(--wine);pointer-events:none}
 .pg::after{content:"";position:absolute;inset:-1.4cqw;pointer-events:none;background:radial-gradient(circle,var(--wine) 0 .9cqw,var(--gold) 1cqw 1.5cqw,transparent 1.6cqw) left top/3cqw 3cqw no-repeat,radial-gradient(circle,var(--wine) 0 .9cqw,var(--gold) 1cqw 1.5cqw,transparent 1.6cqw) right top/3cqw 3cqw no-repeat,radial-gradient(circle,var(--wine) 0 .9cqw,var(--gold) 1cqw 1.5cqw,transparent 1.6cqw) left bottom/3cqw 3cqw no-repeat,radial-gradient(circle,var(--wine) 0 .9cqw,var(--gold) 1cqw 1.5cqw,transparent 1.6cqw) right bottom/3cqw 3cqw no-repeat}
@@ -48,7 +49,7 @@ body{background:radial-gradient(circle at 50% 25%,#43141f,var(--bg) 72%);color:v
 .cover img{width:56cqw;height:56cqw;object-fit:cover;border-radius:4cqw;border:.6cqw solid var(--gold2);box-shadow:0 0 0 1.2cqw var(--wine),0 0 0 1.7cqw var(--gold),0 3cqw 6cqw rgba(0,0,0,.5)}
 .cover .tag{font-family:"Cormorant Garamond","Noto Serif Devanagari","Noto Serif Bengali",Georgia,serif;font-size:4.4cqw;line-height:1.35}
 .cover .go{font-size:2.9cqw;color:var(--gold2);letter-spacing:.2cqw;animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(1.6cqw)}}
+@keyframes nudge{50%{opacity:.65}}
 .back .pg{align-items:center;justify-content:center;text-align:center;gap:3cqw}
 .back h2{font-family:Cinzel,"Noto Serif Devanagari","Noto Serif Bengali",Georgia,serif;font-size:7cqw;color:var(--wine);line-height:1.15}
 .back p{font-size:3.4cqw;line-height:1.55;color:var(--soft)}
@@ -100,7 +101,7 @@ body{background:radial-gradient(circle at 50% 25%,#43141f,var(--bg) 72%);color:v
 .cover{background:radial-gradient(circle at 50% 36%,rgba(230,194,110,.24),transparent 55%),repeating-linear-gradient(45deg,rgba(230,194,110,.07) 0 .3cqw,transparent .3cqw 6cqw),repeating-linear-gradient(-45deg,rgba(230,194,110,.07) 0 .3cqw,transparent .3cqw 6cqw),radial-gradient(circle at 50% 30%,var(--wine2),var(--wine) 78%)}
 .cover .pg{justify-content:space-evenly;padding:5cqw 6cqw}
 .cover .crown{width:12cqw;margin-bottom:1.2cqw}
-.cover h1{font-size:9.2cqw;letter-spacing:.5cqw;background:linear-gradient(180deg,#f7e2a1,#d9a947 55%,#b98c33);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;-webkit-text-fill-color:transparent}
+.cover h1{font-size:9.2cqw;letter-spacing:.5cqw;color:#ebd080;text-shadow:0 .35cqw .6cqw rgba(0,0,0,.42)}
 .cover .by{color:#f3dfae;font-size:5cqw}
 .arch{width:62cqw;height:70cqw;border-radius:31cqw 31cqw 3cqw 3cqw;background:#fbf6e8;border:.8cqw solid var(--gold2);box-shadow:0 0 0 1.4cqw var(--wine),0 0 0 2cqw var(--gold),0 0 9cqw rgba(230,194,110,.35),0 3cqw 6cqw rgba(0,0,0,.5);overflow:hidden;display:grid;place-items:center}
 .cover .arch img{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;object-fit:contain}
@@ -174,7 +175,7 @@ html.indic .sh h3{line-height:1.25;font-size:6cqw}
 .langs button[aria-pressed=true]{background:linear-gradient(180deg,#e6c26e,#b98c33);color:#32101a}
 .langs button:focus-visible{outline:3px solid #e6c26e;outline-offset:2px}
 .book.nt .leaf,.book.nt .leaf::after{transition:none!important}
-html:not(.rdy) .book{visibility:hidden} .book{transform:translateZ(0);backface-visibility:hidden}
+html:not(.rdy) .book{visibility:hidden}
 /* Pre-order page (page 8): same text sizes as the other list pages */
 .lg .tx h3{font-size:4.3cqw}.lg .tx small{font-size:2.7cqw}.lg .tx p{font-size:2.6cqw}.lg .tx h3 .pr{font-size:4.5cqw}.lg .ph .pr{font-size:3.8cqw;padding:.1cqw 1.4cqw}
 html,body{height:100svh}
@@ -221,45 +222,63 @@ function loadFonts(l){
  return Promise.all([`400 16px "Noto Sans ${sc}"`,`500 16px "Noto Sans ${sc}"`,`700 16px "Noto Sans ${sc}"`,`500 16px "Noto Serif ${sc}"`,`700 16px "Noto Serif ${sc}"`].map(f=>document.fonts.load(f,txt).catch(()=>{})));
 }
 function mount(){
-  const oldImages=new Map();
-  book.querySelectorAll(".leaf img").forEach(im=>{
-    const src=im.getAttribute("src");
-    if(src && !oldImages.has(src)) oldImages.set(src,im);
-  });
-
   const t=document.createElement("div");
-  t.innerHTML=pages.join("")+'<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"></div>';
+  t.innerHTML=pages.join("");
+  const newLeaves=[...t.querySelectorAll(".leaf")];
 
-  const oldCover=book.querySelector(".leaf.cover");
-  const newCover=t.querySelector(".leaf.cover");
-  if(oldCover && newCover){
-    oldCover.querySelector(".tag").innerHTML=newCover.querySelector(".tag").innerHTML;
-    oldCover.querySelector(".go").innerHTML=newCover.querySelector(".go").innerHTML;
-    oldCover.querySelector(".dish img").alt=newCover.querySelector(".dish img").alt;
-    newCover.replaceWith(oldCover);
+  if(L.length===newLeaves.length && L.length>0){
+    // Update existing leaves in-place so Mobile Chrome never tears down GPU layers
+    newLeaves.forEach((nl,idx)=>{
+      const ol=L[idx];
+      if(idx===0){
+        ol.querySelector(".tag").innerHTML=nl.querySelector(".tag").innerHTML;
+        ol.querySelector(".go").innerHTML=nl.querySelector(".go").innerHTML;
+        const oi=ol.querySelector(".dish img"),ni=nl.querySelector(".dish img");
+        if(oi&&ni)oi.alt=ni.alt;
+      }else{
+        const oldImgs=new Map();
+        ol.querySelectorAll("img").forEach(im=>{
+          const s=im.getAttribute("src");
+          if(s&&!oldImgs.has(s))oldImgs.set(s,im);
+        });
+        nl.querySelectorAll("img").forEach(im=>{
+          const ex=oldImgs.get(im.getAttribute("src"));
+          if(ex&&ex!==im){ex.alt=im.alt;im.replaceWith(ex);}
+        });
+        ol.innerHTML="";
+        ol.append(...nl.childNodes);
+      }
+    });
+  }else{
+    book.innerHTML="";
+    book.append(...newLeaves);
+    book.insertAdjacentHTML("beforeend",'<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"></div>');
+    scrim=book.querySelector(".scrim");
+    sheet=book.querySelector(".sheet");
+    scrim.onclick=()=>closeSheet();
+    L=[...book.querySelectorAll(".leaf")];
+    N=L.length;
   }
 
-  t.querySelectorAll(".leaf img").forEach(im=>{
-    const existing=oldImages.get(im.getAttribute("src"));
-    if(existing && existing!==im){
-      existing.alt=im.alt;
-      im.replaceWith(existing);
-    }
-  });
-
-  book.replaceChildren(...t.childNodes);
-  scrim=book.querySelector(".scrim");
-  sheet=book.querySelector(".sheet");
   sheet.setAttribute("aria-label",U.dlg);
-  scrim.onclick=()=>closeSheet();
-  L=[...book.querySelectorAll(".leaf")];
-  N=L.length;
   book.setAttribute("aria-label",U.book);
   prev.setAttribute("aria-label",U.prevL);
   next.setAttribute("aria-label",U.nextL);
   langs.setAttribute("aria-label",U.langL);
 }
-function show(){L.forEach((l,i)=>{l.classList.toggle("turned",i<cur);l.style.zIndex=i<cur?i:N-i;});prev.disabled=cur==0;next.disabled=cur==N-1;cnt.textContent=(cur+1)+" / "+N}
+function show(moving){
+  L.forEach((l,i)=>{
+    const isMoving=l===moving;
+    l.classList.toggle("turned",i<cur);
+    l.classList.toggle("moving",isMoving);
+    l.style.zIndex=isMoving?N+1:(i<cur?i:N-i);
+    // Keep only current, next-underneath, and actively turning leaves visible to save Mobile Chrome GPU memory
+    l.style.visibility=(i===cur||i===cur+1||isMoving)?"visible":"hidden";
+  });
+  prev.disabled=cur==0;
+  next.disabled=cur==N-1;
+  cnt.textContent=(cur+1)+" / "+N;
+}
 async function setLang(l){
   if(!LG[l])return;
   const my=++seq,h=document.documentElement;
@@ -311,7 +330,7 @@ function openSheet(k){const it=ITEMS[k],sc=SPC[it.nm]||0,dt=it.dt;
  scrim.classList.add("open");sheet.classList.add("open");openedAt=Date.now();x.focus({preventScroll:true})}
 function closeSheet(f){if(!sheet||(!f&&Date.now()-openedAt<400))return;scrim.classList.remove("open");sheet.classList.remove("open")}
 const isOpen=()=>sheet&&sheet.classList.contains("open");
-function go(d){if(isOpen()||turning)return;const t=cur+d;if(t<0||t>N-1)return;const movingLeaf=d>0?L[cur]:L[t];turning=true;clearTimeout(turnTimer);cur=t;show();if(movingLeaf)movingLeaf.style.zIndex=N+1;turnTimer=setTimeout(()=>{turning=false;show()},650)}
+function go(d){if(isOpen()||turning)return;const t=cur+d;if(t<0||t>N-1)return;const movingLeaf=d>0?L[cur]:L[t];turning=true;clearTimeout(turnTimer);cur=t;show(movingLeaf);turnTimer=setTimeout(()=>{turning=false;show()},650)}
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);
 addEventListener("keydown",e=>{if(e.key=="Escape")closeSheet(true);else if(e.key=="ArrowRight")go(1);else if(e.key=="ArrowLeft")go(-1);else if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("it"))openSheet(+e.target.dataset.k)});
 let x0=null;

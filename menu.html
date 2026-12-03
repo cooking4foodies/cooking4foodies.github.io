@@ -174,7 +174,7 @@ html.indic .sh h3{line-height:1.25;font-size:6cqw}
 .langs button[aria-pressed=true]{background:linear-gradient(180deg,#e6c26e,#b98c33);color:#32101a}
 .langs button:focus-visible{outline:3px solid #e6c26e;outline-offset:2px}
 .book.nt .leaf,.book.nt .leaf::after{transition:none!important}
-html:not(.rdy) .book{visibility:hidden}
+html:not(.rdy) .book{visibility:hidden} .book{transform:translateZ(0);backface-visibility:hidden}
 /* Pre-order page (page 8): same text sizes as the other list pages */
 .lg .tx h3{font-size:4.3cqw}.lg .tx small{font-size:2.7cqw}.lg .tx p{font-size:2.6cqw}.lg .tx h3 .pr{font-size:4.5cqw}.lg .ph .pr{font-size:3.8cqw;padding:.1cqw 1.4cqw}
 html,body{height:100svh}
@@ -221,29 +221,88 @@ function loadFonts(l){
  return Promise.all([`400 16px "Noto Sans ${sc}"`,`500 16px "Noto Sans ${sc}"`,`700 16px "Noto Sans ${sc}"`,`500 16px "Noto Serif ${sc}"`,`700 16px "Noto Serif ${sc}"`].map(f=>document.fonts.load(f,txt).catch(()=>{})));
 }
 function mount(){
- const old=[...book.querySelectorAll(".leaf img")],t=document.createElement("div");
- t.innerHTML=pages.join("")+'<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"></div>';
- const oc=book.querySelector(".leaf.cover"),nc=t.querySelector(".leaf.cover");
- if(oc&&nc){["tag","go"].forEach(c=>{oc.querySelector("."+c).innerHTML=nc.querySelector("."+c).innerHTML});oc.querySelector(".dish img").alt=nc.querySelector(".dish img").alt;nc.replaceWith(oc)}
- if(old.length)[...t.querySelectorAll(".leaf img")].forEach((im,i)=>{const o=old[i];if(o&&o!==im&&o.getAttribute("src")===im.getAttribute("src")){o.alt=im.alt;im.replaceWith(o)}});
- book.replaceChildren(...t.childNodes);
- scrim=book.querySelector(".scrim");sheet=book.querySelector(".sheet");sheet.setAttribute("aria-label",U.dlg);scrim.onclick=()=>closeSheet();
- L=[...book.querySelectorAll(".leaf")];N=L.length;
- book.setAttribute("aria-label",U.book);prev.setAttribute("aria-label",U.prevL);next.setAttribute("aria-label",U.nextL);langs.setAttribute("aria-label",U.langL);
+  const oldImages=new Map();
+  book.querySelectorAll(".leaf img").forEach(im=>{
+    const src=im.getAttribute("src");
+    if(src && !oldImages.has(src)) oldImages.set(src,im);
+  });
+
+  const t=document.createElement("div");
+  t.innerHTML=pages.join("")+'<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"></div>';
+
+  const oldCover=book.querySelector(".leaf.cover");
+  const newCover=t.querySelector(".leaf.cover");
+  if(oldCover && newCover){
+    oldCover.querySelector(".tag").innerHTML=newCover.querySelector(".tag").innerHTML;
+    oldCover.querySelector(".go").innerHTML=newCover.querySelector(".go").innerHTML;
+    oldCover.querySelector(".dish img").alt=newCover.querySelector(".dish img").alt;
+    newCover.replaceWith(oldCover);
+  }
+
+  t.querySelectorAll(".leaf img").forEach(im=>{
+    const existing=oldImages.get(im.getAttribute("src"));
+    if(existing && existing!==im){
+      existing.alt=im.alt;
+      im.replaceWith(existing);
+    }
+  });
+
+  book.replaceChildren(...t.childNodes);
+  scrim=book.querySelector(".scrim");
+  sheet=book.querySelector(".sheet");
+  sheet.setAttribute("aria-label",U.dlg);
+  scrim.onclick=()=>closeSheet();
+  L=[...book.querySelectorAll(".leaf")];
+  N=L.length;
+  book.setAttribute("aria-label",U.book);
+  prev.setAttribute("aria-label",U.prevL);
+  next.setAttribute("aria-label",U.nextL);
+  langs.setAttribute("aria-label",U.langL);
 }
 function show(){L.forEach((l,i)=>{l.classList.toggle("turned",i<cur);l.style.zIndex=i<cur?i:N-i;});prev.disabled=cur==0;next.disabled=cur==N-1;cnt.textContent=(cur+1)+" / "+N}
 async function setLang(l){
- if(!LG[l])return;const my=++seq,h=document.documentElement;
- langs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===l));
- await Promise.race([loadFonts(l),sleep(2000)]);
- if(my!==seq)return;
- if(sheet)closeSheet(true);
- LANG=l;h.lang=l;h.classList.toggle("indic",l!=="en");
- build();book.classList.add("nt");mount();cur=Math.min(cur,N-1);show();
- document.title=U.title;const m=document.querySelector('meta[name=description]');if(m)m.setAttribute("content",U.desc);
- try{localStorage.setItem("c4f-menu-lang",l)}catch(e){}
- if(!h.classList.contains("rdy"))await Promise.race([Promise.all([...book.querySelectorAll(".cover img")].map(i=>i.decode?i.decode().catch(()=>{}):0)),sleep(2500)]);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{book.classList.remove("nt");h.classList.add("rdy")}));
+  if(!LG[l])return;
+  const my=++seq,h=document.documentElement;
+  clearTimeout(turnTimer);
+  turning=false;
+  x0=null;
+  book.classList.add("nt");
+  langs.querySelectorAll("button").forEach(x=>
+    x.setAttribute("aria-pressed",x.dataset.l===l)
+  );
+
+  if(sheet)closeSheet(true);
+  await Promise.race([loadFonts(l),sleep(2000)]);
+  if(my!==seq)return;
+
+  const keepPage=cur;
+  LANG=l;
+  h.lang=l;
+  h.classList.toggle("indic",l!=="en");
+  build();
+  mount();
+  cur=Math.min(keepPage,N-1);
+  show();
+
+  document.title=U.title;
+  const meta=document.querySelector('meta[name=description]');
+  if(meta)meta.setAttribute("content",U.desc);
+  try{localStorage.setItem("c4f-menu-lang",l)}catch(e){}
+
+  if(!h.classList.contains("rdy")){
+    await Promise.race([
+      Promise.all([...book.querySelectorAll(".cover img")].map(im=>
+        im.decode ? im.decode().catch(()=>{}) : Promise.resolve()
+      )),
+      sleep(2500)
+    ]);
+  }
+  if(my!==seq)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(my!==seq)return;
+    book.classList.remove("nt");
+    h.classList.add("rdy");
+  }));
 }
 function openSheet(k){const it=ITEMS[k],sc=SPC[it.nm]||0,dt=it.dt;
  const who=LANG==="en"?it.nm:it.hn+" ("+it.nm+")",extra=it.po?(LANG==="en"?" ("+it.po+")":" - "+it.po):"";

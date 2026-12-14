@@ -198,6 +198,11 @@
             transform: translateY(0);
         }
 
+        /* Mobile Bottom Call Now Bar - Hidden on desktop */
+        .mobile-call-bar {
+            display: none;
+        }
+
         @media (max-width: 1250px) {
             .floating-menu-nav { display: none; }
             .mobile-menu-nav {
@@ -243,6 +248,56 @@
                 color: #fff;
                 border-color: var(--red);
                 box-shadow: 0 0.3rem 0.8rem rgba(255,56,56,0.3);
+            }
+
+            /* Mobile Call Now Bar active styles */
+            .mobile-call-bar {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                box-shadow: 0 -0.4rem 1.6rem rgba(0,0,0,0.1);
+                z-index: 999;
+                padding: 0.9rem 1.5rem;
+                justify-content: center;
+                align-items: center;
+                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .mobile-call-bar.hidden {
+                transform: translateY(100%);
+                opacity: 0;
+                visibility: hidden;
+            }
+            .mobile-call-bar a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.8rem;
+                width: 100%;
+                max-width: 45rem;
+                background: #1e8449;
+                color: #fff;
+                font-size: 1.8rem;
+                font-weight: 700;
+                padding: 1.1rem 2rem;
+                border-radius: 999px;
+                text-decoration: none;
+                box-shadow: 0 0.4rem 1.2rem rgba(30, 132, 73, 0.35);
+                transition: background 0.2s ease, transform 0.15s ease;
+            }
+            .mobile-call-bar a:active {
+                background: #176b3b;
+                transform: scale(0.98);
+            }
+            .mobile-call-bar a i {
+                font-size: 1.9rem;
             }
         }
 
@@ -688,6 +743,13 @@
     <a href="#cat-nonveg">Non-Veg Main Course</a>
     <a href="#cat-rice">Rice & Breads</a>
     <a href="#cat-preorder">Pre-Order</a>
+</div>
+
+<!-- Mobile Bottom Call Now Bar (Shown until reaching Menu section) -->
+<div id="mobile-call-bar" class="mobile-call-bar">
+    <a href="tel:+918976180617">
+        <i class="fas fa-phone-alt"></i> Call Now to Order
+    </a>
 </div>
 
 <!-- Mobile Horizontal Section Navigator -->

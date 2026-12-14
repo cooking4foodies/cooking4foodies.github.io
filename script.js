@@ -527,6 +527,21 @@ window.addEventListener('DOMContentLoaded', function () {
 
     const floatingNav = document.querySelector('.floating-menu-nav');
     const mobileNav = document.querySelector('.mobile-menu-nav');
+    const mobileCallBar = document.getElementById('mobile-call-bar');
+    const popularSection = document.getElementById('popular');
+
+    // Toggle Mobile Call Bar vs Menu Navigation based on scroll position
+    function updateMobileBottomBars() {
+        if (!popularSection || !mobileCallBar) return;
+        const rect = popularSection.getBoundingClientRect();
+        // Once the top of the menu section reaches the bottom 25% of the viewport, hide the Call bar
+        const reachedMenu = rect.top <= window.innerHeight * 0.75;
+        mobileCallBar.classList.toggle('hidden', reachedMenu);
+    }
+
+    window.addEventListener('scroll', updateMobileBottomBars, { passive: true });
+    window.addEventListener('resize', updateMobileBottomBars, { passive: true });
+    updateMobileBottomBars();
 
     const categorySections = document.querySelectorAll('.menu-category[id]');
     if (categorySections.length) {
